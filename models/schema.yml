@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_atmosync_readings
+    columns:
+      - name: EVENT_ID
+        data_tests:
+          - not_null
+          - unique
+
+      - name: CONTAINER_ID
+        data_tests:
+          - not_null
+
+      - name: EVENT_TIMESTAMP
+        data_tests:
+          - not_null
+
+  - name: mart_atmosync_container_summary
+    columns:
+      - name: CONTAINER_ID
+        data_tests:
+          - not_null
+          - unique
+
+      - name: TOTAL_READINGS
+        data_tests:
+          - not_null
