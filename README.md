@@ -102,7 +102,7 @@ Observed results:
 Open PowerShell and navigate to the dbt project directory:
 
 ```powershell
-cd "C:\Users\gmham\AtmoSync_dbt\atmosync"
+cd "C:\Users\gmham\AtmoSync_dbt\AtmoSync"
 ```
 
 Check dbt configuration:
