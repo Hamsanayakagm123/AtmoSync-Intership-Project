@@ -1,0 +1,55 @@
+
+name: AtmoSync dbt Project Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dbt-parse:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt Snowflake adapter
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install dbt-snowflake==1.12.5
+
+      - name: Create temporary dbt profile
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml <<'YAML'
+          atmosync:
+            target: dev
+            outputs:
+              dev:
+                type: snowflake
+                account: placeholder
+                user: placeholder
+                password: placeholder
+                role: ACCOUNTADMIN
+                database: SENSOR_DATA
+                warehouse: COMPUTE_WH
+                schema: PUBLIC
+                threads: 1
+          YAML
+
+      - name: Install dbt dependencies
+        run: dbt deps
+
+      - name: Validate dbt project
+        run: dbt parse --no-partial-parse
